@@ -1,0 +1,3 @@
+{"timestamp":"2025-08-20 09:15:25","error":"Table 'ecommerce_db.user' doesn't exist","trace":"#0 C:\\xampp\\htdocs\\Brand\\login.php(90): mysqli->prepare('SELECT * FROM u...')\n#1 {main}","context":[],"ip":"::1","url":"\/brand\/login.php","user_id":null}
+{"timestamp":"2025-08-20 09:15:29","error":"Table 'ecommerce_db.user' doesn't exist","trace":"#0 C:\\xampp\\htdocs\\Brand\\login.php(90): mysqli->prepare('SELECT * FROM u...')\n#1 {main}","context":[],"ip":"::1","url":"\/brand\/login.php","user_id":null}
+{"timestamp":"2025-08-20 09:21:20","error":"Table 'ecommerce_db.user' doesn't exist","trace":"#0 C:\\xampp\\htdocs\\Brand\\login.php(90): mysqli->prepare('SELECT * FROM u...')\n#1 {main}","context":[],"ip":"::1","url":"\/brand\/login.php","user_id":null}

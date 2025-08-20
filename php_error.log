@@ -1,0 +1,37 @@
+[19-Aug-2025 09:27:13 Europe/Berlin] Login.php initialized successfully
+[19-Aug-2025 09:27:13 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "Redis" not found in C:\xampp\htdocs\Brand\includes\security.php:95
+Stack trace:
+#0 C:\xampp\htdocs\Brand\includes\security.php(103): RateLimit::getRedis()
+#1 C:\xampp\htdocs\Brand\login.php(74): RateLimit::check('login_attempts:...', 5, 300)
+#2 {main}
+  thrown in C:\xampp\htdocs\Brand\includes\security.php on line 95
+[19-Aug-2025 09:27:13 Europe/Berlin] Fatal Error: Array
+(
+    [type] => 1
+    [message] => Uncaught Error: Class "Redis" not found in C:\xampp\htdocs\Brand\includes\security.php:95
+Stack trace:
+#0 C:\xampp\htdocs\Brand\includes\security.php(103): RateLimit::getRedis()
+#1 C:\xampp\htdocs\Brand\login.php(74): RateLimit::check('login_attempts:...', 5, 300)
+#2 {main}
+  thrown
+    [file] => C:\xampp\htdocs\Brand\includes\security.php
+    [line] => 95
+)
+
+[19-Aug-2025 09:28:37 Europe/Berlin] Login.php initialized successfully
+[19-Aug-2025 09:28:37 Europe/Berlin] Failed to log activity: Table 'ecommerce_db.activity_logs' doesn't exist
+[20-Aug-2025 09:15:25 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:15:26 Europe/Berlin] Failed to log error to database: Table 'ecommerce_db.error_logs' doesn't exist
+[20-Aug-2025 09:15:29 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:15:29 Europe/Berlin] Failed to log error to database: Table 'ecommerce_db.error_logs' doesn't exist
+[20-Aug-2025 09:21:20 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:21:20 Europe/Berlin] Failed to log error to database: Table 'ecommerce_db.error_logs' doesn't exist
+[20-Aug-2025 09:33:14 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:33:14 Europe/Berlin] Database query error: Table 'ecommerce_db.user' doesn't exist
+[20-Aug-2025 09:38:17 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:38:25 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:38:30 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:40:02 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:52:10 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 09:53:29 Europe/Berlin] Login.php initialized successfully
+[20-Aug-2025 10:26:42 Europe/Berlin] Login.php initialized successfully

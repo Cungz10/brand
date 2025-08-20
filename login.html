@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Login ke ComeToSee - Fashion Store">
+    <meta name="csrf-token" content="" id="csrf-token">
+    <title>Login — ComeToSee</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-box { 
+            max-width: 400px; 
+            margin: 4rem auto; 
+            background: var(--bg-secondary); 
+            padding: 2rem; 
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .login-box input { 
+            width: 100%; 
+            margin-bottom: 1rem; 
+            padding: 0.75rem; 
+            border-radius: 8px; 
+            border: 2px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+        .login-box input:focus { 
+            outline: none;
+            border-color: var(--accent);
+        }
+        .login-box button { 
+            width: 100%;
+            position: relative;
+        }
+        .login-box button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .login-msg { 
+            margin-top: 1rem; 
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .login-msg.error {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff3333;
+        }
+        .login-msg.success {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00cc00;
+        }
+        .password-wrapper {
+            position: relative;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .error-text {
+            color: #ff3333;
+            font-size: 0.85em;
+            margin-top: -0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Login User</h1>
+        <div class="login-box">
+            <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username"
+                        placeholder="Username atau Email"
+                        autocomplete="username"
+                        required
+                        minlength="3"
+                        maxlength="50"
+                        onInput="validateInput(this)"
+                    >
+                    <div class="error-text" id="username-error"></div>
+                </div>
+                
+                <div class="input-group password-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        required
+                        minlength="8"
+                        maxlength="72"
+                        onInput="validateInput(this)"
+                    >
+                    <button 
+                        type="button" 
+                        class="toggle-password" 
+                        onclick="togglePassword()"
+                        aria-label="Toggle password visibility"
+                    >👁️</button>
+                    <div class="error-text" id="password-error"></div>
+                </div>
+
+                <button class="btn" type="submit" id="login-button">
+                    Login
+                    <div class="spinner" id="login-spinner"></div>
+                </button>
+            </form>
+            
+            <div id="login-msg" class="login-msg"></div>
+            <p style="text-align:center; margin-top:2rem;">
+                Belum punya akun? <a href="register.html" style="color:var(--accent);">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="assets/js/security.js"></script>
+    <script>
+        let loginAttempts = 0;
+        const maxAttempts = 5;
+        const lockoutDuration = 5 * 60 * 1000; // 5 minutes
+        let lockoutUntil = 0;
+
+        function validateInput(input) {
+            const errorElement = document.getElementById(`${input.id}-error`);
+            let errorMessage = '';
+
+            if (!input.value) {
+                errorMessage = `${input.id === 'username' ? 'Username/Email' : 'Password'} harus diisi`;
+            } else if (input.value.length < input.minLength) {
+                errorMessage = `Minimal ${input.minLength} karakter`;
+            } else if (input.value.length > input.maxLength) {
+                errorMessage = `Maksimal ${input.maxLength} karakter`;
+            }
+
+            errorElement.textContent = errorMessage;
+            return !errorMessage;
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.type === 'password' ? 'text' : 'password';
+            passwordInput.type = type;
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            // Check lockout
+            if (Date.now() < lockoutUntil) {
+                const remainingMinutes = Math.ceil((lockoutUntil - Date.now()) / 60000);
+                showMessage(`Terlalu banyak percobaan. Coba lagi dalam ${remainingMinutes} menit.`, 'error');
+                return;
+            }
+
+            const username = document.getElementById('username');
+            const password = document.getElementById('password');
+            const loginButton = document.getElementById('login-button');
+            const spinner = document.getElementById('login-spinner');
+
+            // Validate inputs
+            if (!validateInput(username) || !validateInput(password)) {
+                return;
+            }
+
+            try {
+                // Disable form and show spinner
+                loginButton.disabled = true;
+                spinner.style.display = 'block';
+                showMessage('');
+
+                const response = await Security.fetchAPI('login.php', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username: username.value,
+                        password: password.value
+                    })
+                });
+
+                if (response.success) {
+                    // Reset attempts on successful login
+                    loginAttempts = 0;
+                    lockoutUntil = 0;
+
+                    // Store user data securely
+                    Security.secureStorage.set('ComeTooSee_user', response.user);
+                    
+                    showMessage('Login berhasil! Mengalihkan...', 'success');
+                    setTimeout(() => { window.location.href = 'index.html'; }, 800);
+                }
+
+            } catch (error) {
+                loginAttempts++;
+                
+                if (loginAttempts >= maxAttempts) {
+                    lockoutUntil = Date.now() + lockoutDuration;
+                    showMessage(`Terlalu banyak percobaan. Coba lagi dalam 5 menit.`, 'error');
+                } else {
+                    showMessage(error.message || 'Login gagal', 'error');
+                }
+                
+            } finally {
+                // Re-enable form and hide spinner
+                loginButton.disabled = false;
+                spinner.style.display = 'none';
+            }
+        }
+
+        function showMessage(message, type = '') {
+            const msgElement = document.getElementById('login-msg');
+            msgElement.textContent = message;
+            msgElement.className = 'login-msg' + (type ? ` ${type}` : '');
+        }
+
+        // Prevent form resubmission on refresh
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+
+        // Clear any existing user data on login page
+        Security.secureStorage.remove('ComeTooSee_user');
+    </script>
+</body>
+</html>

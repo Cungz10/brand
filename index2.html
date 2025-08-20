@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrowDark Apparel - Dark Vibes, Red Edge</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: #111;
+            border-bottom: 2px solid #ff0000;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            width: 50px;
+            height: auto;
+            margin-right: 10px;
+        }
+        .brand-name {
+            font-size: 1.5em;
+            color: #ff0000;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ff0000;
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff0000;
+            color: #000;
+            border-radius: 50%;
+            padding: 5px 10px;
+            font-size: 0.8em;
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(255,0,0,0.1));
+        }
+        .hero h1 {
+            font-size: 3em;
+            color: #ff0000;
+        }
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        .shop-btn {
+            background: #ff0000;
+            color: #000;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .shop-btn:hover {
+            background: #cc0000;
+        }
+        .catalog {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .catalog h2 {
+            text-align: center;
+            color: #ff0000;
+            margin-bottom: 30px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ff0000;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .product-emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .product h3 {
+            color: #ff0000;
+            margin: 10px 0;
+        }
+        .product p {
+            margin: 5px 0;
+        }
+        .add-to-cart {
+            background: #ff0000;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .add-to-cart:hover {
+            background: #cc0000;
+        }
+        .about {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 50px 20px;
+            background: #111;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            border-radius: 10px;
+            border: 1px solid #ff0000;
+        }
+        .about-text {
+            width: 60%;
+            padding-right: 20px;
+        }
+        .about-text h2 {
+            color: #ff0000;
+        }
+        .about-img {
+            width: 40%;
+            text-align: center;
+        }
+        .about-emoji {
+            font-size: 5em;
+        }
+        .contact-btn {
+            background: #ff0000;
+            color: #000;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .contact-btn:hover {
+            background: #cc0000;
+        }
+        footer {
+            padding: 50px 20px;
+            background: #111;
+            border-top: 2px solid #ff0000;
+            text-align: center;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto 20px;
+        }
+        .footer-section h3 {
+            color: #ff0000;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .footer-section a:hover {
+            color: #ff0000;
+        }
+        .footer-bottom {
+            font-size: 0.9em;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background: rgba(0,0,0,0.8);
+        }
+        .modal-content {
+            background: #111;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #ff0000;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+        .close {
+            color: #fff;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #ff0000;
+        }
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ff0000;
+            padding-bottom: 10px;
+        }
+        .total {
+            font-weight: bold;
+            color: #ff0000;
+        }
+        .checkout-btn {
+            background: #ff0000;
+            color: #000;
+            padding: 10px 20px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .checkout-btn:hover {
+            background: #cc0000;
+        }
+        /* SVG Logo: Upgraded siluet gagak dengan glow effect */
+        #crow-logo path {
+            fill: #fff; /* Biar kontras di dark bg */
+        }
+        #crow-eye {
+            fill: #ff0000;
+            filter: drop-shadow(0 0 5px #ff0000);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <svg id="crow-logo" class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Siluet gagak kreatif: Body, mata merah glow, mulut terbuka, sayap extended -->
+                <path d="M100 20 Q80 40 70 60 L50 60 L60 80 L40 100 L60 120 L100 110 L140 120 L120 100 L140 80 L150 60 L130 60 Q120 40 100 20 Z M100 110 L90 130 L100 150 L110 130 Z" fill="#000" />
+                <path d="M70 160 L60 180 L100 170 L140 180 L130 160" fill="#000" /> <!-- Kaki -->
+                <circle id="crow-eye" cx="105" cy="40" r="5" /> <!-- Mata merah glow -->
+                <path fill="none" stroke="#ff0000" stroke-width="2" d="M95 50 Q100 60 105 50" /> <!-- Mulut -->
+            </svg>
+            <span class="brand-name">CrowDark</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#catalog">Produk</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="openCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>CrowDark</h1>
+        <p>Dark Vibes, Red Edge – Fashion for the Bold Future</p>
+        <a href="#catalog" class="shop-btn">Shop Now</a>
+    </section>
+
+    <section id="catalog" class="catalog">
+        <h2>Koleksi Terbaru</h2>
+        <div class="products-grid">
+            <div class="product">
+                <div class="product-emoji">👕</div>
+                <h3>Shadow Tee</h3>
+                <p>Rp 199.000</p>
+                <button class="add-to-cart" onclick="addToCart('Shadow Tee', 199000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="product">
+                <div class="product-emoji">🧥</div>
+                <h3>Raven Hoodie</h3>
+                <p>Rp 399.000</p>
+                <button class="add-to-cart" onclick="addToCart('Raven Hoodie', 399000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="product">
+                <div class="product-emoji">👖</div>
+                <h3>Dark Pants</h3>
+                <p>Rp 299.000</p>
+                <button class="add-to-cart" onclick="addToCart('Dark Pants', 299000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="product">
+                <div class="product-emoji">👕</div>
+                <h3>Blood Red Tee</h3>
+                <p>Rp 179.000</p>
+                <button class="add-to-cart" onclick="addToCart('Blood Red Tee', 179000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="product">
+                <div class="product-emoji">🧥</div>
+                <h3>Crow Jacket</h3>
+                <p>Rp 499.000</p>
+                <button class="add-to-cart" onclick="addToCart('Crow Jacket', 499000)">Tambah ke Keranjang</button>
+            </div>
+            <div class="product">
+                <div class="product-emoji">👟</div>
+                <h3>Edgy Sneakers</h3>
+                <p>Rp 349.000</p>
+                <button class="add-to-cart" onclick="addToCart('Edgy Sneakers', 349000)">Tambah ke Keranjang</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-text">
+            <h2>Tentang CrowDark</h2>
+            <p>CrowDark lahir dari vibe gelap yang misterius tapi edgy, buat lu yang pengen stand out di era digital ini. Kami percaya fashion adalah senjata utama self-expression, dan setiap item kami dirancang dengan kualitas dark premium plus sentuhan merah yang bold.</p>
+            <p>Fokus kami? Sustainable dark wear yang timeless, biar lu tetep cool sambil care sama planet. Ayo join the flock!</p>
+            <a href="#" class="contact-btn">Get In Touch</a>
+        </div>
+        <div class="about-img">
+            <div class="about-emoji">✨</div> <!-- Bisa ganti dengan image real nanti -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>CrowDark</h3>
+                <p>Dark Vibes, Red Edge – Fashion for the Bold Future</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#catalog">Produk</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">WhatsApp</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 CrowDark. All rights reserved. Made with ❤️ for dark souls.
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <p class="total">Total: Rp <span id="totalPrice">0</span></p>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            total += price;
+            updateCartCount();
+            alert(`${name} ditambahkan ke keranjang!`); // Feedback sederhana
+        }
+
+        function updateCartCount() {
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const itemsContainer = document.getElementById('cartItems');
+            const totalSpan = document.getElementById('totalPrice');
+
+            itemsContainer.innerHTML = '';
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.classList.add('cart-item');
+                div.innerHTML = `<span>${item.name}</span><span>Rp ${item.price}</span>`;
+                itemsContainer.appendChild(div);
+            });
+
+            totalSpan.innerText = total;
+            modal.style.display = 'block';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Close modal if click outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                closeCart();
+            }
+        }
+    </script>
+</body>
+</html>

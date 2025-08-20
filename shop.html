@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — ComeTooSee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">ComeTooSee</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Semua Produk</h1>
+    <div id="products" class="grid"></div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    fetch('get_products.php')
+      .then(r => r.json())
+      .then(data => {
+        products = data; // isi array global products
+        const grid = document.getElementById('products');
+        products.forEach(p => {
+          const el = document.createElement('div'); el.className = 'card';
+          el.innerHTML = `
+            <img src="${p.img}" alt="${p.title}">
+            <h3>${p.title}</h3>
+            <p>Rp ${p.price.toLocaleString()}</p>
+            <div class="card-actions">
+              <a class="btn" href="product.html?id=${p.id}">Lihat</a>
+              <button class="btn outline" onclick='addToCartSimple(${p.id})'>Tambah</button>
+            </div>
+          `;
+          grid.appendChild(el);
+        })
+      })
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel — ComeTooSee</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-login { max-width: 400px; margin: 4rem auto; background: var(--bg-secondary); padding: 2rem; border-radius: 12px; }
+    .admin-login input { width: 100%; margin-bottom: 1rem; padding: 0.75rem; border-radius: 8px; border: 2px solid var(--border); }
+    .admin-login button { width: 100%; }
+    .admin-orders { max-width: 900px; margin: 2rem auto; }
+    .admin-orders table { width: 100%; border-collapse: collapse; background: var(--bg-secondary); }
+    .admin-orders th, .admin-orders td { padding: 0.75rem; border: 1px solid var(--border); }
+    .admin-orders th { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Admin Panel</h1>
+    <div id="admin-login" class="admin-login">
+      <h2>Login Admin</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button class="btn" onclick="adminLogin()">Login</button>
+      <div id="login-msg" style="margin-top:1rem;color:var(--accent);"></div>
+    </div>
+    <div id="admin-orders" class="admin-orders" style="display:none;">
+      <h2>Daftar Order</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Nama</th><th>Total</th><th>Status</th><th>Tanggal</th><th>Detail</th></tr>
+        </thead>
+        <tbody id="orders-list"></tbody>
+      </table>
+      <div id="order-detail"></div>
+    </div>
+  </div>
+  <script>
+    function adminLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      fetch('admin_login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success) {
+          document.getElementById('admin-login').style.display = 'none';
+          document.getElementById('admin-orders').style.display = 'block';
+          loadOrders();
+        } else {
+          document.getElementById('login-msg').innerText = res.msg;
+        }
+      });
+    }
+    function loadOrders() {
+      fetch('get_orders.php')
+        .then(r => r.json())
+        .then(orders => {
+          const tbody = document.getElementById('orders-list');
+          tbody.innerHTML = '';
+          orders.forEach(order => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${order.id}</td><td>${order.nama_customer}</td><td>Rp ${parseInt(order.total).toLocaleString()}</td><td>${order.status}</td><td>${order.created_at}</td><td><button onclick="showDetail(${order.id})">Detail</button></td>`;
+            tbody.appendChild(tr);
+          });
+        });
+    }
+    function showDetail(orderId) {
+      fetch('get_order_detail.php?id=' + orderId)
+        .then(r => r.json())
+        .then(details => {
+          let html = '<h3>Detail Order</h3><table><tr><th>Produk ID</th><th>Qty</th><th>Harga</th></tr>';
+          details.forEach(d => {
+            html += `<tr><td>${d.produk_id}</td><td>${d.qty}</td><td>Rp ${parseInt(d.harga).toLocaleString()}</td></tr>`;
+          });
+          html += '</table>';
+          document.getElementById('order-detail').innerHTML = html;
+        });
+    }
+  </script>
+</body>
+</html>

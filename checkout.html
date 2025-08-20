@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — ComeTooSee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">ComeTooSee</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Checkout</h1>
+    <form id="checkout-form">
+      <label>Nama</label>
+      <input name="name" id="checkout-name" required>
+      <label>Alamat</label>
+      <textarea name="address" id="checkout-address" required></textarea>
+      <label>Email</label>
+      <input name="email" id="checkout-email" required>
+      <label>Nomor HP</label>
+      <input name="phone" id="checkout-phone" required>
+      <label>Metode Pembayaran</label>
+      <select name="payment" id="checkout-payment">
+        <option>Transfer Bank</option>
+        <option>COD</option>
+      </select>
+      <button class="btn" type="submit">Kirim Pesanan</button>
+    </form>
+    <div id="msg"></div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Isi data user otomatis
+      const user = JSON.parse(localStorage.getItem('ComeTooSee_user') || 'null');
+      if (!user) {
+        document.getElementById('msg').innerText = 'Login dulu bro biar bisa checkout!';
+        document.getElementById('checkout-form').style.display = 'none';
+        return;
+      }
+      document.getElementById('checkout-name').value = user.nama || '';
+      document.getElementById('checkout-address').value = user.alamat || '';
+      document.getElementById('checkout-email').value = user.email || '';
+      document.getElementById('checkout-phone').value = user.no_hp || '';
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('ComeTooSee_user') || 'null');
+      if (!user) {
+        document.getElementById('msg').innerText = 'Login dulu bro biar bisa checkout!';
+        return;
+      }
+      // Cart diambil dari backend, bukan localStorage
+      const resCart = await fetch('get_orders.php?user_id=' + user.id);
+      const cart = await resCart.json();
+      if (!cart || cart.length === 0) {
+        document.getElementById('msg').innerText = 'Keranjang kosong!';
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const form = e.target;
+      const data = {
+        user_id: user.id,
+        nama: form.name.value,
+        email: form.email.value,
+        no_hp: form.phone.value,
+        alamat: form.address.value,
+        payment: form.payment.value,
+        total: total,
+        items: cart.map(item => ({ id: item.produk_id, qty: item.quantity, price: item.price }))
+      };
+      const res = await fetch('create_order.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.success) {
+        document.getElementById('msg').innerText = 'Pesanan diterima! Order ID: ' + result.order_id;
+        updateCartCount();
+      } else {
+        document.getElementById('msg').innerText = 'Gagal simpan order: ' + (result.msg || 'Unknown error');
+      }
+    });
+  </script>
+</body>
+</html>

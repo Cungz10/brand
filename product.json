@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Essential Oversized Tee",
+    "price": 149000,
+    "img": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop&crop=center",
+    "category": "tops",
+    "description": "Basic yang gak basic. Cotton combed 30s premium dengan cutting oversized yang pas di badan. Perfect buat daily outfit atau layering.",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": ["Black", "White", "Charcoal"],
+    "stock": 25,
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "ComeTooSee Signature Hoodie",
+    "price": 299000,
+    "img": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=500&fit=crop&crop=center",
+    "category": "outerwear",
+    "description": "Hoodie andalan dengan embroidered logo di chest. Fleece lining yang hangat, hood dengan drawstring. Streetwear essential banget!",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": ["Black", "Navy", "Ash Grey"],
+    "stock": 18,
+    "featured": true
+  },
+  {
+    "id": 3,
+    "title": "Minimalist Cap",
+    "price": 89000,
+    "img": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=500&fit=crop&crop=center",
+    "category": "accessories",
+    "description": "Topi baseball cap dengan logo subtle di depan. 6-panel construction, adjustable strap. Clean look yang cocok sama outfit apapun.",
+    "sizes": ["One Size"],
+    "colors": ["Black", "White", "Khaki"],
+    "stock": 42,
+    "featured": false
+  },
+  {
+    "id": 4,
+    "title": "Street Cargo Pants",
+    "price": 349000,
+    "img": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=500&fit=crop&crop=center",
+    "category": "bottoms",
+    "description": "Cargo pants dengan utility pockets yang fungsional. Tapered fit dengan adjustable hem. Material twill yang tahan lama.",
+    "sizes": ["28", "30", "32", "34", "36", "38"],
+    "colors": ["Black", "Olive", "Khaki"],
+    "stock": 15,
+    "featured": false
+  },
+  {
+    "id": 5,
+    "title": "Logo Crewneck",
+    "price": 249000,
+    "img": "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=500&fit=crop&crop=center",
+    "category": "tops",
+    "description": "Crewneck sweatshirt dengan printed logo besar di chest. French terry fabric yang soft dan warm. Classic streetwear vibes.",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": ["Black", "White", "Grey Heather"],
+    "stock": 22,
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "Urban Joggers",
+    "price": 199000,
+    "img": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=500&fit=crop&crop=center",
+    "category": "bottoms",
+    "description": "Celana jogger dengan elastic waistband dan cuffs. Side pockets + back pocket. Comfortable fit buat hangout atau olahraga ringan.",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": ["Black", "Charcoal", "Navy"],
+    "stock": 28,
+    "featured": false
+  }
+]

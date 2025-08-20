@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ComeToSee — Streetwear Lokal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">ComeToSee</div>
+      <nav>
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+  <span id="user-nav"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>ComeToSee — Streetwear Lokal</h1>
+        <p>Is a daily outfit brand and is a home to fashion ideas and experimentations</p>
+        <a class="btn" href="shop.html">Belanja Sekarang</a>
+      </div>
+    </section>
+
+    <section class="featured container">
+      <h2>Produk Populer</h2>
+      <div id="featured-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 ComeToSee. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Load featured products (2 pertama)
+    fetch('get_products.php')
+      .then(r => r.json())
+      .then(data => {
+        const grid = document.getElementById('featured-grid');
+        data.slice(0,2).forEach(p => {
+          const el = document.createElement('div'); el.className='card';
+          el.innerHTML = `
+            <img src="${p.img}" alt="${p.title}">
+            <h3>${p.title}</h3>
+            <p>Rp ${p.price.toLocaleString()}"></p>
+            <a class="btn" href="product.html?id=${p.id}">Lihat</a>
+          `;
+          grid.appendChild(el);
+        })
+      });
+
+    // Navbar login/logout
+    function updateUserNav() {
+      const userNav = document.getElementById('user-nav');
+      const user = JSON.parse(localStorage.getItem('ComeTooSee_user') || 'null');
+      if (user) {
+        userNav.innerHTML = `<span style="margin-left:1rem;">Hi, ${user.username}!</span> <button class="btn outline" onclick="logoutUser()">Logout</button>`;
+      } else {
+        userNav.innerHTML = `<a class="btn outline" href="login.html" style="margin-left:1rem;">Login</a>`;
+      }
+    }
+    function logoutUser() {
+      fetch('logout.php')
+        .then(r => r.json())
+        .then(res => {
+          localStorage.removeItem('ComeTooSee_user');
+          updateUserNav();
+        });
+    }
+    document.addEventListener('DOMContentLoaded', updateUserNav);
+  </script>
+</body>
+</html>

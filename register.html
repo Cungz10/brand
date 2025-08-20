@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register — ComeToSee</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .register-box { max-width: 400px; margin: 4rem auto; background: var(--bg-secondary); padding: 2rem; border-radius: 12px; }
+    .register-box input, .register-box textarea { width: 100%; margin-bottom: 1rem; padding: 0.75rem; border-radius: 8px; border: 2px solid var(--border); }
+    .register-box button { width: 100%; }
+    .register-msg { margin-top:1rem; color:var(--accent); text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Register User</h1>
+    <div class="register-box">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="text" id="nama" placeholder="Nama Lengkap">
+      <textarea id="alamat" placeholder="Alamat Pengiriman"></textarea>
+      <input type="text" id="no_hp" placeholder="No HP">
+      <button class="btn" onclick="registerUser()">Register</button>
+      <div id="register-msg" class="register-msg"></div>
+      <p style="text-align:center; margin-top:2rem;">Sudah punya akun? <a href="login.html" style="color:var(--accent);">Login</a></p>
+    </div>
+  </div>
+  <script>
+    function registerUser() {
+      const username = document.getElementById('username').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const nama = document.getElementById('nama').value;
+      const alamat = document.getElementById('alamat').value;
+      const no_hp = document.getElementById('no_hp').value;
+      fetch('register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, email, password, nama, alamat, no_hp })
+      })
+      .then(r => r.json())
+      .then(res => {
+        if (res.success) {
+          document.getElementById('register-msg').innerText = 'Register sukses! Silakan login.';
+          setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+        } else {
+          document.getElementById('register-msg').innerText = res.msg || 'Register gagal';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
